@@ -1,3 +1,4 @@
+// clang-format off
 /**
  * @file lv_obj.c
  *
@@ -220,12 +221,20 @@ void lv_init(void)
     lv_img_cache_set_size(LV_IMG_CACHE_DEF_SIZE);
 #endif
     /*Test if the IDE has UTF-8 encoding*/
-    char * txt = "Á";
+    const char * txt = "Á";
+    bool supports_utf8 = false;
 
-    uint8_t * txt_u8 = (uint8_t *) txt;
-    if(txt_u8[0] != 0xc3 || txt_u8[1] != 0x81 || txt_u8[2] != 0x00) {
+    if (sizeof("Á") >= 3) {
+        const uint8_t * txt_u8 = (const uint8_t *) txt;
+        if(txt_u8[0] == 0xc3 && txt_u8[1] == 0x81 && txt_u8[2] == 0x00) {
+            supports_utf8 = true;
+        }
+    }
+
+    if (!supports_utf8) {
         LV_LOG_WARN("The strings has no UTF-8 encoding. Some characters won't be displayed.")
     }
+
 
     lv_initialized = true;
     LV_LOG_INFO("lv_init ready");
