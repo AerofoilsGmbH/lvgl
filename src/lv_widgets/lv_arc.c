@@ -306,9 +306,9 @@ void lv_arc_set_bg_end_angle(lv_obj_t * arc, uint16_t end)
         lv_obj_invalidate(arc);
     }
 
-    value_update(arc);
-
     ext->bg_angle_end = end;
+
+    value_update(arc);
 }
 
 /**
